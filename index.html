@@ -7,7 +7,7 @@
 
   <title>Agenda personal sin registro — tus datos se quedan en tu navegador</title>
   <meta name="description" content="Agenda local-first para planificar el día, escribir notas, ideas y diario. Sin cuenta ni registro: todo se guarda en tu navegador y no se envía a ningún servidor. Exporta a JSON, Markdown y Org-mode. Funciona sin conexión.">
-  <meta name="app-version" content="0.1.14">
+  <meta name="app-version" content="0.1.17">
   <meta name="theme-color" content="#0f766e">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://agenda.pruebapublica.com/">
@@ -47,7 +47,7 @@
     "url": "https://agenda.pruebapublica.com/",
     "isAccessibleForFree": true,
     "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-    "softwareVersion": "0.1.14",
+    "softwareVersion": "0.1.17",
     "featureList": [
       "Vista de día con tareas, citas, notas, ideas y diario",
       "Calendario mensual",
@@ -63,12 +63,13 @@
   </script>
 </head>
 <body>
-  <noscript><p style="margin:0;padding:14px 18px;background:#7f1d1d;color:#fff">Esta agenda funciona en el navegador y necesita <b>JavaScript activado</b>. No hay versión sin JS.</p></noscript>
+  <noscript><p class="noscript-warning">Esta agenda funciona en el navegador y necesita <b>JavaScript activado</b>. No hay versión sin JS.</p></noscript>
   <div id="update-banner" class="update-banner" hidden>Hay una versión nueva. <button id="update-reload" class="linkish">Recargar</button></div>
   <header class="top">
     <div class="brand">
-      <span class="title">AGENDA</span>
+      <h1 class="title">AGENDA</h1>
       <span class="meta" id="fecha"></span>
+      <span class="free-badge">Gratuita</span>
     </div>
     <nav class="nav">
       <button id="btn-hoy-arriba" title="Volver a hoy">Hoy</button>
@@ -84,6 +85,7 @@
     <strong>tus datos se quedan en este dispositivo</strong>
     <span id="net" class="net" hidden></span>
   </p>
+  <p class="free-note"><strong>Agenda básica gratuita.</strong> Si desarrollamos una versión profesional completa, será una opción de pago; esta agenda seguirá siendo gratuita.</p>
 
   <main id="vista-dia">
     <div class="daybar">
@@ -106,30 +108,30 @@
     </section>
 
     <section>
-      <h3>Hoy</h3>
+      <h2>Hoy</h2>
       <p class="hint">¿Qué tienes hoy?</p>
       <ul id="tareas"></ul>
       <button id="add-tarea">+ tarea</button>
     </section>
 
     <section>
-      <h3>Agenda</h3>
+      <h2>Agenda</h2>
       <ul id="citas"></ul>
       <button id="add-cita">+ cita</button>
     </section>
 
     <section>
-      <h3>Notas</h3>
+      <h2>Notas</h2>
       <textarea id="notas" rows="4" placeholder="Escribe una nota…"></textarea>
     </section>
 
     <section>
-      <h3>Ideas</h3>
+      <h2>Ideas</h2>
       <textarea id="ideas" rows="3" placeholder="Una idea…"></textarea>
     </section>
 
     <section>
-      <h3>Diario</h3>
+      <h2>Diario</h2>
       <textarea id="diario" rows="5" placeholder="Hoy he…"></textarea>
     </section>
 
@@ -163,7 +165,7 @@
       <p class="muted">Al crear una cita con hora, podrás indicar si avisar (p. ej. 10 min antes). Requiere permiso de notificaciones. <b>Para avisos con la agenda cerrada</b>, exporta a <b>.ics</b> y añádelo a tu calendario.</p>
     </section>
     <section>
-      <h3>Datos</h3>
+      <h2>Datos</h2>
       <div class="row"><button id="exp-json">Exportar JSON</button>
         <button id="exp-md">Exportar Markdown</button>
         <button id="exp-org">Exportar Org</button>
@@ -175,13 +177,13 @@
         Exporta una copia periódicamente para conservarlos.</p>
     </section>
     <section>
-      <h3>Copias de seguridad</h3>
+      <h2>Copias de seguridad</h2>
       <p class="muted">Se guardan en este navegador (las últimas 10). Sirven para restaurar un día, o tras un borrado: se crea una automáticamente cada día y antes de importar o borrar todo.</p>
       <button id="bk-now">Crear copia ahora</button>
       <div id="bk-list" class="bk-list"></div>
     </section>
     <section id="set-sync">
-      <h3>Sincronización (opcional)</h3>
+      <h2>Sincronización (opcional)</h2>
       <p class="muted">Elige un archivo <code>agenda-sync.json</code> dentro de una carpeta que <b>ya sincronizas</b>
         (Syncthing, Nextcloud, Google Drive, Dropbox, iCloud…). La agenda leerá y escribirá ahí; <b>no pasa por
         ningún servidor nuestro</b>. El archivo va <b>en claro</b> (como el JSON de exportación), así que la carpeta
@@ -204,9 +206,10 @@
 
   <footer class="foot">
     <div class="foot-inner">
-      <span class="ver"><span id="ver-num">0.1.14</span> · software libre <span id="ver-lic">AGPL-3.0</span></span>
+      <span class="ver"><span id="ver-num">0.1.17</span> · software libre <span id="ver-lic">AGPL-3.0</span> · 13 dic 2026 · Comercializa: MJ Martinez · Desarrollo: soluciones propias</span>
       <span class="foot-actions">
         <a href="https://analisis.pruebapublica.com/" target="_blank" rel="noopener noreferrer" title="Blog de análisis">Blog</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=agenda&amp;utm_medium=footer&amp;utm_campaign=catalogo-2026q4" target="_blank" rel="noopener noreferrer">Soluciones</a>
         <button id="btn-copia" class="linkish" title="Exportar una copia de seguridad (JSON)">Copia: <span id="copia-dias">—</span></button>
         <button id="btn-acerca" class="linkish">Acerca de</button>
         <a class="kofi" href="https://ko-fi.com/m_castillo" target="_blank" rel="noopener noreferrer">☕ Apóyame</a>
@@ -224,13 +227,18 @@
       <li><strong>Instálala</strong> (opcional) para abrirla como una app y sin conexión.</li>
       <li><strong>Exporta</strong> una copia de vez en cuando: es tu red de seguridad.</li>
     </ul>
-    <form method="dialog"><button id="onboard-go" class="primary">Empezar a escribir</button></form>
+    <form method="dialog" class="row row-end"><button id="onboard-go" class="primary">Empezar a escribir</button><button value="later" class="linkish">Ahora no</button></form>
   </dialog>
 
   <dialog id="acerca" class="acerca">
     <h2>Acerca de esta agenda</h2>
     <p>Una agenda personal sencilla para <strong>planificar, escribir y recordar</strong>.
       Inspirada en el espíritu de las agendas de papel; sin copiar ninguna.</p>
+
+    <h3>Gratuita</h3>
+    <p>Esta <strong>agenda básica es gratuita</strong>. Si en el futuro se desarrolla una versión
+      profesional completa, será una opción de pago; la agenda básica actual seguirá disponible
+      sin coste. No hay planes ni pagos activos hoy.</p>
 
     <h3>Dónde están tus datos</h3>
     <p><strong>En tu navegador, no en el servidor.</strong> La agenda usa el almacenamiento
@@ -265,9 +273,9 @@
       contenido. Si te resulta útil, puedes
       <a href="https://ko-fi.com/m_castillo" target="_blank" rel="noopener noreferrer">invitarme a un café</a>.</p>
 
-    <p class="muted">Más del ecosistema: <a href="https://analisis.pruebapublica.com/" target="_blank" rel="noopener noreferrer">Blog de análisis</a> · <a href="https://vivienda.pruebapublica.com/" target="_blank" rel="noopener noreferrer">Observatorio de la vivienda</a>.</p>
+    <p class="muted">Más del ecosistema: <a href="https://analisis.pruebapublica.com/" target="_blank" rel="noopener noreferrer">Blog de análisis</a> · <a href="https://vivienda.pruebapublica.com/" target="_blank" rel="noopener noreferrer">Observatorio de la vivienda</a> · <a href="https://soluciones.pruebapublica.com/?utm_source=agenda&amp;utm_medium=about&amp;utm_campaign=catalogo-2026q4" target="_blank" rel="noopener noreferrer">Soluciones</a>.</p>
     <p class="muted">Los <b>avisos de citas</b> funcionan mientras la agenda está abierta (con permiso del navegador). Para avisos con la app cerrada, exporta a <b>.ics</b> y añádelo a tu calendario.</p>
-    <p class="muted" id="acerca-ver">Versión 0.1.0</p>
+    <p class="muted" id="acerca-ver">Versión 0.1.17</p>
     <form method="dialog"><button>Cerrar</button></form>
   </dialog>
 
@@ -275,7 +283,7 @@
     <h2>Importar</h2>
     <p id="imp-info"></p>
     <p class="muted"><b>Fusionar</b> añade tareas/citas nuevas y rellena los campos vacíos, sin borrar lo que ya tienes. <b>Reemplazar</b> sustituye esos días por los del archivo.</p>
-    <div class="row" style="justify-content:flex-end">
+    <div class="row row-end">
       <button id="imp-merge" class="primary">Fusionar</button>
       <button id="imp-replace">Reemplazar</button>
       <button id="imp-cancel" class="linkish">Cancelar</button>

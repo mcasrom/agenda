@@ -8,7 +8,7 @@ Es una **PWA**: se instala como aplicación (Android/Chrome, iPhone/Safari) y **
 > Tareas, notas, ideas, diario y búsquedas **no se envían a ningún servidor** en la V0.1.
 
 - **En producción**: <https://agenda.pruebapublica.com>
-- **Versión**: `0.1.14`
+- **Versión**: `0.1.17`
 - **Código**: <https://github.com/mcasrom/agenda> (público, AGPL-3.0)
 
 ## Qué es

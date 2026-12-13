@@ -17,8 +17,8 @@ license: AGPL-3.0-or-later
 license-url: "https://www.gnu.org/licenses/agpl-3.0.html"
 repository-code: "https://github.com/mcasrom/agenda"
 url: "https://agenda.pruebapublica.com"
-version: "0.1.11"
-date-released: "2026-10-03"
+version: "0.1.17"
+date-released: "2026-12-13"
 keywords:
   - agenda
   - local-first

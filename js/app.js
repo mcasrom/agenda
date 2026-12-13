@@ -378,6 +378,7 @@ function maybeOnboard() {
   const d = $('#onboarding');
   if (!d) return;
   if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  d.addEventListener('close', () => { funnel.onboarded = true; saveFunnel(); }, { once: true });
   const go = $('#onboard-go');
   if (go) go.onclick = () => { funnel.onboarded = true; saveFunnel(); setTimeout(() => { const n = $('#notas'); if (n) n.focus(); }, 50); };
 }

@@ -48,7 +48,7 @@ a { color: var(--accent); }
   box-shadow: inset 0 3px 0 var(--accent);
 }
 .brand { display: flex; flex-direction: column; }
-.title { letter-spacing: .26em; font-size: 1.1rem; color: var(--accent); font-weight: 800; }
+.title { letter-spacing: .26em; font-size: 1.1rem; color: var(--accent); font-weight: 800; margin: 0; }
 .meta { color: var(--ink); font-size: 1.02rem; font-weight: 600; }
 .nav { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -74,7 +74,7 @@ section {
   padding: 12px 14px;
   margin: 10px 0;
 }
-section h3 {
+section h3, section h2 {
   margin: 0 0 8px;
   font-size: .72rem;
   letter-spacing: .18em;
@@ -278,3 +278,40 @@ input[type="search"] {
   box-shadow: 0 2px 10px rgba(0,0,0,.2);
 }
 .update-banner .linkish { color: var(--accent-ink); text-decoration: underline; }
+
+
+/* Agenda básica gratuita */
+.free-badge {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 .62rem/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.free-note {
+  max-width: 760px;
+  margin: 8px auto 4px;
+  text-align: center;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .84rem;
+}
+.free-note strong { color: var(--ink); }
+
+
+/* Aviso sin JS y alineación sin estilos inline (CSP style-src 'self') */
+.noscript-warning {
+  margin: 0;
+  padding: 14px 18px;
+  background: #7f1d1d;
+  color: #fff;
+}
+.row-end { justify-content: flex-end; }
