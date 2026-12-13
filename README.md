@@ -215,4 +215,4 @@ sin servidor propio, fichero en carpeta que ya sincronizas, fusión por día + *
 
 ## Licencia
 
-AGPL-3.0-or-later — ver `LICENSE`. Copyright (C) 2026 Miguel Castillo.
+AGPL-3.0-or-later — ver `LICENSE`, `NOTICE` y `TRADEMARK.md`. Copyright (C) 2026 Miguel Castillo. La marca y los iconos no se ceden con la licencia del código.

@@ -1,18 +1,3 @@
-Agenda — local-first
-Copyright (C) 2026 Miguel Castillo
-
-Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los
-términos de la GNU Affero General Public License, versión 3 o posterior, tal y
-como la publica la Free Software Foundation.
-
-Se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; sin
-la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO
-PARTICULAR. Véase la GNU Affero General Public License para más detalles.
-
-El texto completo de la licencia sigue a continuación.
-
----
-
                     GNU AFFERO GENERAL PUBLIC LICENSE
                        Version 3, 19 November 2007
 
@@ -645,7 +630,7 @@ state the exclusion of warranty; and each file should have at least
 the "copyright" line and a pointer to where the full notice is found.
 
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2026  Miguel Castillo
+    Copyright (C) <year>  <name of author>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -672,5 +657,5 @@ specific requirements.
 
   You should also get your employer (if you work as a programmer) or school,
 if any, to sign a "copyright disclaimer" for the program, if necessary.
-For more information on how to apply and follow the GNU AGPL, see
+For more information on this, and how to apply and follow the GNU AGPL, see
 <https://www.gnu.org/licenses/>.
