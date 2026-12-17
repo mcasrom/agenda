@@ -158,8 +158,12 @@ Otros almacenes de la **misma DB (v3)**: **`backups`** (copias rotativas), **`to
 - **Deshacer**: al eliminar una tarea o cita aparece un aviso **«Deshacer»** unos segundos.
 
 Los datos dependen del navegador: si se borran los datos del sitio, se pierden.
-Exportar una copia periódicamente (y el indicador «Copia: hace N días») sigue siendo la
-red de seguridad frente a perder el navegador entero.
+**Las copias rotativas internas viven en la misma base IndexedDB**: sirven para deshacer un borrado accidental o restaurar un día, pero **no sobreviven** a un borrado completo de datos del sitio, a modo incógnito ni a cambiar de navegador/dispositivo. La red de seguridad real es una **copia externa**: exportar JSON/`.enc` o tener la **sincronización por archivo activa**.
+
+Protecciones añadidas en la app (v0.1.18–0.1.19):
+- Antes de reemplazar días por sincronización se crea una copia interna; si la sincronización dejaría **0 días locales**, se bloquea y se avisa.
+- Restaurar una copia o importar días actualiza su marca de tiempo y elimina sus *tombstones* para que una sincronización posterior no los vuelva a borrar.
+- Borrar todo, importar, restaurar y sincronizar pasan primero por `flushSave()` para no perder cambios pendientes.
 
 ## Sincronización (opcional, sin servidor propio)
 

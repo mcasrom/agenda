@@ -223,6 +223,11 @@ async function syncNow(opts) {
       }
       const merged = mergeData(local, remote || { days: [], tombstones: {} });
       if (merged.changedLocal) {
+        if (local.days.length > 0 && merged.days.length === 0) {
+          syncFlash('Sincronización bloqueada: borraría todos los días locales. Revisa el archivo o usa «Borrar todos los datos» si es intencionado.');
+          return;
+        }
+        await makeBackup();
         await replaceDays(merged.days);
         await replaceTombstones(merged.tombstones);
         if (day) await showDay(cur);
@@ -324,8 +329,13 @@ async function restoreBackup(ts) {
   const b = list.find((x) => x.ts === ts);
   if (!b) return;
   if (!confirm('¿Restaurar esta copia? Se reemplazará el contenido actual. (Antes se guarda una copia del estado actual.)')) return;
+  await flushSave();
   await makeBackup();
-  await replaceDays(b.data || []);
+  const restored = (b.data || []).map((d) => touch(Object.assign({}, d)));
+  await replaceDays(restored);
+  const tombs = await allTombstones();
+  for (const d of restored) delete tombs[d.date];
+  await replaceTombstones(tombs);
   notifyChange();
   scheduleSync();
   alert('Copia restaurada.');
@@ -681,6 +691,7 @@ async function importFile(e) {
 async function doImport(mode) {
   const days = pendingImport || [];
   if (!days.length) return;
+  await flushSave();
   await makeBackup();
   if (mode === 'replace') {
     for (const imp of days) await putDay(touch(Object.assign(emptyDay(imp.date), imp)));
@@ -700,6 +711,9 @@ async function doImport(mode) {
       await putDay(touch(merged));
     }
   }
+  const tombs = await allTombstones();
+  for (const imp of days) delete tombs[imp.date];
+  await replaceTombstones(tombs);
   notifyChange();
   await showDay(cur);
   flash('Importados ' + days.length + ' días (' + (mode === 'replace' ? 'reemplazando' : 'fusionando') + ')');
@@ -709,6 +723,7 @@ async function doImport(mode) {
 
 async function deleteAll() {
   if (!confirm('¿Seguro que quieres borrar todos los datos de esta agenda?\n\nEsta acción no puede deshacerse.')) return;
+  await flushSave();
   await makeBackup();          // guarda una copia antes de borrar (recuperable)
   const keys = await allKeys();
   for (const k of keys) await putTombstone(k);   // que el borrado se propague en la sincronización
